@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ReWAM is a unified framework for representation-centric analysis of world-action modeling in autonomous driving. Explore the paper, planning results, and minute-long driving rollouts in DINOv3 latent space.">
+  <meta name="theme-color" content="#f7f8f3">
+  <meta name="citation_title" content="ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling">
+  <meta name="citation_author" content="Dongxu Wei">
+  <meta name="citation_author" content="Minqing Huang">
+  <meta name="citation_author" content="Tingguang Zhou">
+  <meta name="citation_author" content="Hangning Zhou">
+  <meta name="citation_author" content="Feiyang Tan">
+  <meta name="citation_author" content="Mu Yang">
+  <meta name="citation_author" content="Peidong Liu">
+  <title>ReWAM · Representation-Centric World-Action Modeling</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="page.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell nav-inner">
+      <a class="wordmark" href="#top" aria-label="ReWAM home">ReWAM<span>.</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#framework">Framework</a>
+        <a href="#joint-prediction">Demos</a>
+        <a href="#planning">Results</a>
+        <a href="#citation">Citation</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="shell hero" id="top" aria-labelledby="paper-title">
+      <div class="hero-copy">
+        <p class="eyebrow">A family of driving world models and world-action models.</p>
+        <h1 id="paper-title"><span class="hero-name">ReWAM<span>.</span></span><span class="title-detail">A Unified Framework for Representation-Centric Analysis of World-Action Modeling</span></h1>
+        <p class="authors">
+          <span>Dongxu Wei<sup>1,2</sup></span> <span>Minqing Huang<sup>2</sup></span>
+          <span>Tingguang Zhou<sup>2</sup></span> <span>Hangning Zhou<sup>2</sup></span>
+          <span>Feiyang Tan<sup>2</sup></span> <span>Mu Yang<sup>2</sup></span>
+          <span>Peidong Liu<sup>1,*</sup></span>
+        </p>
+        <p class="affiliations"><span><sup>1</sup> Westlake University</span> <span><sup>2</sup> Afari Intelligent Drive</span></p>
+        <p class="corresponding">* Corresponding author</p>
+        <div class="hero-actions">
+          <a class="button primary" href="assets/rewam.pdf" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="https://github.com/AFARI-Research/ReWAM" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          <a class="button secondary" href="#joint-prediction">Explore demos <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <figure class="hero-visual">
+        <a class="hero-media" href="assets/videos/hero-oncoming.mp4" aria-label="Play the oncoming-traffic joint prediction">
+          <img src="assets/images/hero-forecast.jpg" alt="Generated front-camera view at 0.5 seconds, with the blue predicted trajectory following the curve past an oncoming car" width="630" height="354" fetchpriority="high">
+          <img src="assets/images/hero-bev.jpg" alt="The predicted and recorded trajectories on a reference bird’s-eye-view map of the curved road" width="344" height="344">
+          <span class="hero-media-link"><span class="play-icon" aria-hidden="true">▶</span> Watch</span>
+        </a>
+        <video class="hero-video" controls playsinline muted preload="none" hidden src="assets/videos/hero-oncoming.mp4" width="976" height="354" tabindex="0" aria-label="Oncoming-traffic rollout with the predicted trajectory and reference BEV map"></video>
+        <figcaption><strong id="hero-caption" aria-live="polite">Generated future at +0.5 s</strong><span>Trajectory on reference BEV map</span></figcaption>
+      </figure>
+    </section>
+
+    <dl class="shell headline-metrics" aria-label="Selected results">
+      <div><dt>World representations compared</dt><dd>9</dd></div>
+      <div><dt>Autoregressive driving horizon</dt><dd>60<span> s</span></dd></div>
+      <div><dt>ETI-cache planning latency</dt><dd>59<span> ms</span></dd></div>
+    </dl>
+
+    <section class="shell section" id="framework" aria-labelledby="framework-title">
+      <div class="section-intro">
+        <h2 id="framework-title">One framework,<br> nine representations.</h2>
+        <p>ReWAM studies how visual representations affect world modeling and planning for autonomous driving. It runs inverse dynamics, world modeling, and world-action modeling on a shared architecture, from reconstruction latents and visual foundation features to driving-specific BEV features.</p>
+      </div>
+      <figure class="framework-figure">
+        <a href="assets/images/framework.png" target="_blank" rel="noopener" aria-label="Open the ReWAM framework figure at full resolution"><img src="assets/images/framework.png" width="1513" height="709" loading="lazy" alt="ReWAM overview showing the shared architecture, aligned representation trends across tasks, and the planning–latency trade-off of world-action interaction designs"></a>
+      </figure>
+      <div class="findings">
+        <article>
+          <h3>What transfers to planning</h3>
+          <p>Image- and video-self-supervised representations perform best across action recovery, world-action consistency, and planning in our comparison.</p>
+        </article>
+        <article>
+          <h3>World prediction beyond pixels</h3>
+          <p>Appearance-agnostic evaluation checks whether generated futures follow their action conditions. RAE decoder makes implicit foundation latents visually inspectable.</p>
+        </article>
+        <article>
+          <h3>World supervision, fast planning</h3>
+          <p>Execute-then-imagine (ETI) directs world-prediction supervision to action generation during training and retains action-only planning at inference.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="shell section capability" id="joint-prediction" aria-labelledby="joint-prediction-title">
+      <div class="section-intro">
+        <h2 id="joint-prediction-title">Joint prediction of future world and action</h2>
+        <p>ReWAM predicts future scene evolution and the ego trajectory together. Turning, braking, and oncoming-traffic examples show how the predicted motion aligns with the generated view.</p>
+      </div>
+      <figure class="featured-video">
+        <video controls playsinline preload="none" poster="assets/images/consistent_world_action.jpg" src="assets/videos/consistent_world_action.mp4" aria-label="Joint predictions in turning, braking, and oncoming-traffic scenarios" width="1920" height="1080"></video>
+        <figcaption>
+          <p>Recorded and generated futures alongside a reference BEV view of the trajectories.</p>
+          <a class="text-link" href="assets/videos/consistent_world_action.mp4" target="_blank" rel="noopener" aria-label="Open the joint prediction video">Open video <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section capability" id="multimodal" aria-labelledby="multimodal-title">
+      <div class="section-intro">
+        <h2 id="multimodal-title">Multi-modal future prediction</h2>
+        <p>A shared driving history admits multiple futures. Varying the sampling seed yields diverse predictions, and changing the driving command gives control over the maneuver.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card" aria-labelledby="diversity-title">
+          <video controls playsinline preload="none" poster="assets/images/unseen_boston_cases_multi_seed.jpg" src="assets/videos/unseen_boston_cases_multi_seed.mp4" aria-labelledby="diversity-title" width="1448" height="920"></video>
+          <div class="video-card-copy">
+            <h3 id="diversity-title">Same history, different seeds</h3>
+            <p>Different sampling seeds produce distinct future scenes and ego trajectories from the same observations.</p>
+            <a class="text-link" href="assets/videos/unseen_boston_cases_multi_seed.mp4" target="_blank" rel="noopener" aria-label="Open the multi-seed prediction video">Open video <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article class="video-card" aria-labelledby="counterfactual-title">
+          <video controls playsinline preload="none" poster="assets/images/counterfactual_imagination.jpg" src="assets/videos/counterfactual_imagination.mp4" aria-labelledby="counterfactual-title" width="1920" height="1080"></video>
+          <div class="video-card-copy">
+            <h3 id="counterfactual-title">Same history, different commands</h3>
+            <p>Left, straight, and right commands produce distinct future trajectories and video from a shared visual history.</p>
+            <a class="text-link" href="assets/videos/counterfactual_imagination.mp4" target="_blank" rel="noopener" aria-label="Open counterfactual imagination video">Open video <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="rollouts" id="rollouts" aria-labelledby="rollouts-title">
+      <div class="shell section">
+        <div class="section-intro">
+          <h2 id="rollouts-title">Long-horizon self rollout</h2>
+          <p>The world model predicts scene evolution in DINOv3 feature space. The planner uses each generated scene to infer the next trajectory, which guides the world model's next prediction.</p>
+        </div>
+        <figure class="featured-video">
+          <video aria-label="Long-horizon comparison with prior methods" controls playsinline preload="none" poster="assets/images/long_horizon.jpg" src="assets/videos/long_horizon.mp4" width="1920" height="1080"></video>
+          <figcaption>
+            <p>ReWAM and prior methods roll out from the same observed history. The timer shows up to 60 seconds of simulated driving.</p>
+            <a class="text-link" href="assets/videos/long_horizon.mp4" target="_blank" rel="noopener" aria-label="Open the long-horizon rollout video">Open video <span aria-hidden="true">↗</span></a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell section" id="zero-shot" aria-labelledby="zero-shot-title">
+      <div class="section-intro">
+        <h2 id="zero-shot-title">Zero-shot generalization to unseen domains</h2>
+        <p>The NAVSIM-trained model generates future frames and trajectories on Bench2Drive and nuScenes without target-domain fine-tuning.</p>
+      </div>
+      <figure class="framework-figure zero-shot-figure">
+        <a href="assets/images/zero-shot.png" target="_blank" rel="noopener" aria-label="Open the full-resolution zero-shot comparison figure"><img src="assets/images/zero-shot.png" width="1800" height="1131" loading="lazy" alt="Recorded and generated frames and ego trajectories at one, two, and three seconds on Bench2Drive and nuScenes"></a>
+        <figcaption>Bench2Drive (top) and nuScenes (bottom). Green denotes the recorded future and blue the prediction.</figcaption>
+      </figure>
+    </section>
+
+    <section class="shell section planning" id="planning" aria-labelledby="planning-title">
+      <div class="section-intro">
+        <h2 id="planning-title">Faster planning<br> with ETI.</h2>
+        <p>ETI-cache matches the joint-denoising IWE variant on NAVSIM v1 and v2 while reducing planning latency from 214 to 59 ms. The two variants illustrate the trade-off on the harder <code>navhard</code> split.</p>
+      </div>
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable NAVSIM results table">
+        <table>
+          <caption class="sr-only">ReWAM planning results and inference latency</caption>
+          <thead>
+            <tr>
+              <th scope="col">ReWAM variant</th>
+              <th scope="col">NAVSIM v1<span>PDMS ↑</span></th>
+              <th scope="col">NAVSIM v2<span>EPDMS ↑</span></th>
+              <th scope="col">navhard<span>EPDMS ↑</span></th>
+              <th scope="col">Latency<span>ms ↓</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">IWE<span>Joint denoising</span></th><td>91.6</td><td>91.7</td><td>39.3</td><td>214</td></tr>
+            <tr><th scope="row">ETI-cache<span>Action-only inference</span></th><td>91.6</td><td>91.7</td><td>37.8</td><td><strong>59</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="measurement">Planning latency measured on one NVIDIA A100 with batch size 1 and bfloat16 precision.</p>
+    </section>
+
+    <section class="shell section citation" id="citation" aria-labelledby="citation-title">
+      <div class="citation-head">
+        <h2 id="citation-title">Citation</h2>
+        <button class="button secondary" id="copy-citation" type="button" hidden>Copy BibTeX</button>
+      </div>
+      <pre><code id="bibtex">@misc{wei2026rewam,
+  title  = {ReWAM: A Unified Framework for Representation-Centric Analysis of World-Action Modeling},
+  author = {Wei, Dongxu and Huang, Minqing and Zhou, Tingguang and Zhou, Hangning and Tan, Feiyang and Yang, Mu and Liu, Peidong},
+  year   = {2026},
+  note   = {Preprint}
+}</code></pre>
+      <p class="sr-only" id="copy-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell"><a class="wordmark" href="#top">ReWAM<span>.</span></a><a class="text-link" href="#top">Back to top <span aria-hidden="true">↑</span></a></div>
+  </footer>
+</body>
+</html>
