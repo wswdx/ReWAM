@@ -6,7 +6,6 @@
   --rule: #d6ded2;
   --green: #2a6749;
   --light-green: #d9f5c8;
-  --night: #101e18;
   --white: #fff;
   --sans: "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --serif: Georgia, "Times New Roman", serif;
@@ -80,11 +79,7 @@ h3 { font-size: clamp(17px, 2vw, 22px); line-height: 1.16; letter-spacing: -.035
 .findings p, .video-card-copy p { margin-top: 9px; color: var(--muted); font-size: 14px; text-wrap: pretty; }
 
 .capability { border-top: 1px solid var(--rule); }
-.rollouts { background: var(--night); color: var(--white); }
-.rollouts h2, .rollouts .text-link { color: var(--light-green); }
-.rollouts .section-intro p, .rollouts .featured-video figcaption { color: #c5d2c6; }
 .featured-video { border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; background: var(--white); }
-.rollouts .featured-video { border-color: #53685b; background: #14251c; }
 video { background: #101519; aspect-ratio: 16 / 9; object-fit: contain; }
 .featured-video figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px 20px; padding: 14px 17px; color: var(--muted); font-size: 14px; }
 .zero-shot-figure figcaption { margin-top: 14px; color: var(--muted); font-size: 14px; }
